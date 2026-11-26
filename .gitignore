@@ -1,0 +1,15 @@
+# decompiled game code and extracted game data never go in git
+dump/
+source/
+# other players' nicknames / tournament posts (kept-as-is list) and review scratch: personal data, stays local
+translations/review/
+# build outputs and downloaded third-party binaries (build_payload.py re-downloads them, sha256-pinned)
+**/bin/
+**/obj/
+vendor/
+patcher/payload.zip
+dist/
+# local tooling
+.venv/
+art/out/
+__pycache__/

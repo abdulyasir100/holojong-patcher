@@ -1,0 +1,331 @@
+# HoloMahjong EN glossary. MUST-OBEY (owner rules):
+# 1. Romaji ONLY for yaku, points and calls (kind yaku/points/call, enforced): Riichi, Ron, Tsumo, Tenpai, Ippatsu, Ittsu, Han, Fu, Mangan, Yakuman ...
+#    Everything else in plain English (kind term = hint): winds, dragons, suits, game length, player count, waits, rule names.
+#    kind ban = romaji that must not appear in output (Tonpuusen, Sanma, Hanchan, Haku ...).
+# 2. Character names = official English name from hololive.hololivepro.com/en/talents (never translated)
+# 3. Player-made text (nicknames, comments, tournaments) is never translated (handled in the plugin + review/kept.tsv)
+# columns: ja<TAB>en<TAB>kind<TAB>note
+ときのそら	Tokino Sora	name	official, hololive.hololivepro.com/en/talents
+ロボ子さん	Robocosan	name	official, hololive.hololivepro.com/en/talents
+アキ・ローゼンタール	Aki Rosenthal	name	official, hololive.hololivepro.com/en/talents
+赤井はあと	Akai Haato	name	official, hololive.hololivepro.com/en/talents
+白上フブキ	Shirakami Fubuki	name	official, hololive.hololivepro.com/en/talents
+夏色まつり	Natsuiro Matsuri	name	official, hololive.hololivepro.com/en/talents
+百鬼あやめ	Nakiri Ayame	name	official, hololive.hololivepro.com/en/talents
+癒月ちょこ	Yuzuki Choco	name	official, hololive.hololivepro.com/en/talents
+大空スバル	Oozora Subaru	name	official, hololive.hololivepro.com/en/talents
+AZKi	AZKi	name	official, hololive.hololivepro.com/en/talents
+大神ミオ	Ookami Mio	name	official, hololive.hololivepro.com/en/talents
+さくらみこ	Sakura Miko	name	official, hololive.hololivepro.com/en/talents
+猫又おかゆ	Nekomata Okayu	name	official, hololive.hololivepro.com/en/talents
+戌神ころね	Inugami Korone	name	official, hololive.hololivepro.com/en/talents
+星街すいせい	Hoshimachi Suisei	name	official, hololive.hololivepro.com/en/talents
+兎田ぺこら	Usada Pekora	name	official, hololive.hololivepro.com/en/talents
+不知火フレア	Shiranui Flare	name	official, hololive.hololivepro.com/en/talents
+白銀ノエル	Shirogane Noel	name	official, hololive.hololivepro.com/en/talents
+宝鐘マリン	Houshou Marine	name	official, hololive.hololivepro.com/en/talents
+角巻わため	Tsunomaki Watame	name	official, hololive.hololivepro.com/en/talents
+常闇トワ	Tokoyami Towa	name	official, hololive.hololivepro.com/en/talents
+姫森ルーナ	Himemori Luna	name	official, hololive.hololivepro.com/en/talents
+雪花ラミィ	Yukihana Lamy	name	official, hololive.hololivepro.com/en/talents
+桃鈴ねね	Momosuzu Nene	name	official, hololive.hololivepro.com/en/talents
+獅白ぼたん	Shishiro Botan	name	official, hololive.hololivepro.com/en/talents
+尾丸ポルカ	Omaru Polka	name	official, hololive.hololivepro.com/en/talents
+ラプラス・ダークネス	La+ Darknesss	name	official, hololive.hololivepro.com/en/talents
+鷹嶺ルイ	Takane Lui	name	official, hololive.hololivepro.com/en/talents
+博衣こより	Hakui Koyori	name	official, hololive.hololivepro.com/en/talents
+風真いろは	Kazama Iroha	name	official, hololive.hololivepro.com/en/talents
+沙花叉クロヱ	Sakamata Chloe	name	official, hololive.hololivepro.com/en/talents
+アユンダ・リス	Ayunda Risu	name	official, hololive.hololivepro.com/en/talents
+ムーナ・ホシノヴァ	Moona Hoshinova	name	official, hololive.hololivepro.com/en/talents
+アイラニ・イオフィフティーン	Airani Iofifteen	name	official, hololive.hololivepro.com/en/talents
+クレイジー・オリー	Kureiji Ollie	name	official, hololive.hololivepro.com/en/talents
+アーニャ・メルフィッサ	Anya Melfissa	name	official, hololive.hololivepro.com/en/talents
+パヴォリア・レイネ	Pavolia Reine	name	official, hololive.hololivepro.com/en/talents
+ベスティア・ゼータ	Vestia Zeta	name	official, hololive.hololivepro.com/en/talents
+カエラ・コヴァルスキア	Kaela Kovalskia	name	official, hololive.hololivepro.com/en/talents
+こぼ・かなえる	Kobo Kanaeru	name	official, hololive.hololivepro.com/en/talents
+森カリオペ	Mori Calliope	name	official, hololive.hololivepro.com/en/talents
+小鳥遊キアラ	Takanashi Kiara	name	official, hololive.hololivepro.com/en/talents
+一伊那尓栖	Ninomae Ina’nis	name	official, hololive.hololivepro.com/en/talents
+ワトソン・アメリア	Watson Amelia	name	official, hololive.hololivepro.com/en/talents
+IRyS	IRyS	name	official, hololive.hololivepro.com/en/talents
+オーロ・クロニー	Ouro Kronii	name	official, hololive.hololivepro.com/en/talents
+ハコス・ベールズ	Hakos Baelz	name	official, hololive.hololivepro.com/en/talents
+シオリ・ノヴェラ	Shiori Novella	name	official, hololive.hololivepro.com/en/talents
+古石ビジュー	Koseki Bijou	name	official, hololive.hololivepro.com/en/talents
+ネリッサ・レイヴンクロフト	Nerissa Ravencroft	name	official, hololive.hololivepro.com/en/talents
+フワワ・アビスガード	Fuwawa Abyssgard	name	official, hololive.hololivepro.com/en/talents
+モココ・アビスガード	Mococo Abyssgard	name	official, hololive.hololivepro.com/en/talents
+エリザベス・ローズ・ブラッドフレイム	Elizabeth Rose Bloodflame	name	official, hololive.hololivepro.com/en/talents
+ジジ・ムリン	Gigi Murin	name	official, hololive.hololivepro.com/en/talents
+セシリア・イマーグリーン	Cecilia Immergreen	name	official, hololive.hololivepro.com/en/talents
+ラオーラ・パンテーラ	Raora Panthera	name	official, hololive.hololivepro.com/en/talents
+音乃瀬奏	Otonose Kanade	name	official, hololive.hololivepro.com/en/talents
+一条莉々華	Ichijou Ririka	name	official, hololive.hololivepro.com/en/talents
+儒烏風亭らでん	Juufuutei Raden	name	official, hololive.hololivepro.com/en/talents
+轟はじめ	Todoroki Hajime	name	official, hololive.hololivepro.com/en/talents
+響咲リオナ	Isaki Riona	name	official, hololive.hololivepro.com/en/talents
+虎金妃笑虎	Koganei Niko	name	official, hololive.hololivepro.com/en/talents
+水宮枢	Mizumiya Su	name	official, hololive.hololivepro.com/en/talents
+輪堂千速	Rindo Chihaya	name	official, hololive.hololivepro.com/en/talents
+綺々羅々ヴィヴィ	Kikirara Vivi	name	official, hololive.hololivepro.com/en/talents
+熱千めら	Achichi Mela	name	official, hololive.hololivepro.com/en/talents
+宙科そぴあ	Sorashina Sopia	name	official, hololive.hololivepro.com/en/talents
+鈴鳴つづり	Suzuna Tsuzuri	name	official, hololive.hololivepro.com/en/talents
+百灯キョーコ	Hyakuto Kyoko	name	official, hololive.hololivepro.com/en/talents
+井月みちる	Izuki Michiru	name	official, hololive.hololivepro.com/en/talents
+花園さやか	Hanazono Sayaka	name	official, hololive.hololivepro.com/en/talents
+風白ゆき	Kazeshiro Yuki	name	official, hololive.hololivepro.com/en/talents
+湊あくあ	Minato Aqua	name	official, hololive.hololivepro.com/en/talents
+紫咲シオン	Murasaki Shion	name	official, hololive.hololivepro.com/en/talents
+天音かなた	Amane Kanata	name	official, hololive.hololivepro.com/en/talents
+桐生ココ	Kiryu Coco	name	official, hololive.hololivepro.com/en/talents
+がうる・ぐら	Gawr Gura	name	official, hololive.hololivepro.com/en/talents
+九十九佐命	Tsukumo Sana	name	official, hololive.hololivepro.com/en/talents
+セレス・ファウナ	Ceres Fauna	name	official, hololive.hololivepro.com/en/talents
+七詩ムメイ	Nanashi Mumei	name	official, hololive.hololivepro.com/en/talents
+火威青	Hiodoshi Ao	name	official, hololive.hololivepro.com/en/talents
+春先のどか	Harusaki Nodoka	name	official, hololive.hololivepro.com/en/talents
+友人A（えーちゃん）	Friend A (A-chan)	name	official, hololive.hololivepro.com/en/talents
+ロボ子	Roboco	name	short form; official full name is Robocosan
+秘密結社holoX	holoX	unit	official unit name
+holoX	holoX	unit	
+ホロライブゲーマーズ	hololive GAMERS	unit	
+ReGLOSS	ReGLOSS	unit	
+FLOW GLOW	FLOW GLOW	unit	
+ホロライブ	hololive	unit	official brand is lowercase
+0期生	Gen 0	unit	
+1期生	Gen 1	unit	
+2期生	Gen 2	unit	
+3期生	Gen 3	unit	
+4期生	Gen 4	unit	
+5期生	Gen 5	unit	
+０期生	Gen 0	unit	full-width digit form
+１期生	Gen 1	unit	full-width digit form
+２期生	Gen 2	unit	full-width digit form
+３期生	Gen 3	unit	full-width digit form
+４期生	Gen 4	unit	full-width digit form
+５期生	Gen 5	unit	full-width digit form
+ロン	Ron	call	romaji (owner rule)
+ツモ	Tsumo	call	romaji (owner rule)
+リーチ	Riichi	call	romaji (owner rule)
+立直	Riichi	call	romaji (owner rule)
+ダブルリーチ	Double Riichi	call	romaji (owner rule)
+ダブル立直	Double Riichi	call	romaji (owner rule)
+オープンリーチ	Open Riichi	call	romaji (owner rule)
+オープン立直	Open Riichi	call	romaji (owner rule)
+ポン	Pon	call	romaji (owner rule)
+チー	Chii	call	romaji (owner rule)
+カン	Kan	call	romaji (owner rule)
+テンパイ	Tenpai	call	romaji (owner rule)
+聴牌	Tenpai	call	romaji (owner rule)
+ノーテン	Noten	call	romaji (owner rule)
+フリテン	Furiten	call	romaji (owner rule)
+振聴	Furiten	call	romaji (owner rule)
+ロン和了	Ron	call	romaji (owner rule)
+ツモ和了	Tsumo	call	romaji (owner rule)
+ドラ	Dora	points	romaji (owner rule)
+裏ドラ	Ura Dora	points	romaji (owner rule)
+赤ドラ	Red Dora	points	romaji (owner rule)
+槓ドラ	Kan Dora	points	romaji (owner rule)
+抜きドラ	North Dora	points	romaji (owner rule)
+翻	Han	points	romaji (owner rule)
+符	Fu	points	romaji (owner rule)
+満貫	Mangan	points	romaji (owner rule)
+跳満	Haneman	points	romaji (owner rule)
+倍満	Baiman	points	romaji (owner rule)
+三倍満	Sanbaiman	points	romaji (owner rule)
+役満	Yakuman	points	romaji (owner rule)
+ダブル役満	Double Yakuman	points	romaji (owner rule)
+数え役満	Kazoe Yakuman	points	romaji (owner rule)
+本場	Honba	points	romaji (owner rule)
+役	Yaku	points	romaji (owner rule)
+一発	Ippatsu	yaku	romaji (owner rule)
+門前清自摸和	Menzen Tsumo	yaku	romaji (owner rule)
+平和	Pinfu	yaku	romaji (owner rule)
+断么九	Tanyao	yaku	romaji (owner rule)
+断幺九	Tanyao	yaku	romaji (owner rule)
+タンヤオ	Tanyao	yaku	romaji (owner rule)
+一盃口	Iipeikou	yaku	romaji (owner rule)
+二盃口	Ryanpeikou	yaku	romaji (owner rule)
+役牌	Yakuhai	yaku	romaji (owner rule)
+海底摸月	Haitei Raoyue	yaku	romaji (owner rule)
+河底撈魚	Houtei Raoyui	yaku	romaji (owner rule)
+嶺上開花	Rinshan Kaihou	yaku	romaji (owner rule)
+槍槓	Chankan	yaku	romaji (owner rule)
+搶槓	Chankan	yaku	romaji (owner rule)
+七対子	Chiitoitsu	yaku	romaji (owner rule)
+混全帯么九	Chanta	yaku	romaji (owner rule)
+混全帯幺九	Chanta	yaku	romaji (owner rule)
+チャンタ	Chanta	yaku	romaji (owner rule)
+純全帯么九	Junchan	yaku	romaji (owner rule)
+純全帯幺九	Junchan	yaku	romaji (owner rule)
+一気通貫	Ittsu	yaku	romaji (owner rule)
+一通	Ittsu	yaku	romaji (owner rule)
+三色同順	Sanshoku Doujun	yaku	romaji (owner rule)
+三色同刻	Sanshoku Doukou	yaku	romaji (owner rule)
+三槓子	Sankantsu	yaku	romaji (owner rule)
+対々和	Toitoi	yaku	romaji (owner rule)
+対々	Toitoi	yaku	romaji (owner rule)
+三暗刻	Sanankou	yaku	romaji (owner rule)
+小三元	Shousangen	yaku	romaji (owner rule)
+混老頭	Honroutou	yaku	romaji (owner rule)
+混一色	Honitsu	yaku	romaji (owner rule)
+清一色	Chinitsu	yaku	romaji (owner rule)
+流し満貫	Nagashi Mangan	yaku	romaji (owner rule)
+国士無双	Kokushi Musou	yaku	romaji (owner rule)
+国士無双十三面待ち	Kokushi Musou 13-sided Wait	yaku	romaji (owner rule)
+四暗刻	Suuankou	yaku	romaji (owner rule)
+四暗刻単騎	Suuankou Tanki	yaku	romaji (owner rule)
+大三元	Daisangen	yaku	romaji (owner rule)
+小四喜	Shousuushii	yaku	romaji (owner rule)
+大四喜	Daisuushii	yaku	romaji (owner rule)
+字一色	Tsuuiisou	yaku	romaji (owner rule)
+清老頭	Chinroutou	yaku	romaji (owner rule)
+緑一色	Ryuuiisou	yaku	romaji (owner rule)
+九蓮宝燈	Chuuren Poutou	yaku	romaji (owner rule)
+純正九蓮宝燈	Junsei Chuuren Poutou	yaku	romaji (owner rule)
+四槓子	Suukantsu	yaku	romaji (owner rule)
+天和	Tenhou	yaku	romaji (owner rule)
+地和	Chiihou	yaku	romaji (owner rule)
+暗槓	Closed Kan	term	plain English hint (owner rule 2026-11-26)
+明槓	Open Kan	term	plain English hint (owner rule 2026-11-26)
+大明槓	Open Kan	term	plain English hint (owner rule 2026-11-26)
+加槓	Added Kan	term	plain English hint (owner rule 2026-11-26)
+鳴き	call	term	plain English hint (owner rule 2026-11-26)
+副露	call	term	plain English hint (owner rule 2026-11-26)
+向聴	to Tenpai	term	plain English hint (owner rule 2026-11-26)
+シャンテン	to Tenpai	term	plain English hint (owner rule 2026-11-26)
+流局	draw	term	plain English hint (owner rule 2026-11-26)
+途中流局	Abortive Draw	term	plain English hint (owner rule 2026-11-26)
+九種九牌	Nine Terminals	term	plain English hint (owner rule 2026-11-26)
+四風連打	Four Winds	term	plain English hint (owner rule 2026-11-26)
+四家立直	Four Riichi	term	plain English hint (owner rule 2026-11-26)
+四開槓	Four Kans	term	plain English hint (owner rule 2026-11-26)
+四槓流れ	Four Kans	term	plain English hint (owner rule 2026-11-26)
+三家和	Triple Ron	term	plain English hint (owner rule 2026-11-26)
+半荘	East-South	term	plain English hint (owner rule 2026-11-26)
+半荘戦	East-South Game	term	plain English hint (owner rule 2026-11-26)
+東風戦	East-Only Game	term	plain English hint (owner rule 2026-11-26)
+東風	East-Only	term	plain English hint (owner rule 2026-11-26)
+東場	East Round	term	plain English hint (owner rule 2026-11-26)
+南場	South Round	term	plain English hint (owner rule 2026-11-26)
+西場	West Round	term	plain English hint (owner rule 2026-11-26)
+親	Dealer	term	plain English hint (owner rule 2026-11-26)
+子	non-dealer	term	plain English hint (owner rule 2026-11-26)
+和了	win	term	plain English hint (owner rule 2026-11-26)
+アガリ	win	term	plain English hint (owner rule 2026-11-26)
+両面	two-sided wait	term	plain English hint (owner rule 2026-11-26)
+嵌張	closed wait	term	plain English hint (owner rule 2026-11-26)
+辺張	edge wait	term	plain English hint (owner rule 2026-11-26)
+単騎	single wait	term	plain English hint (owner rule 2026-11-26)
+双碰	dual pon wait	term	plain English hint (owner rule 2026-11-26)
+シャンポン	dual pon wait	term	plain English hint (owner rule 2026-11-26)
+三人麻雀	3-Player	term	plain English hint (owner rule 2026-11-26)
+三麻	3-Player	term	plain English hint (owner rule 2026-11-26)
+四人麻雀	4-Player	term	plain English hint (owner rule 2026-11-26)
+四麻	4-Player	term	plain English hint (owner rule 2026-11-26)
+雀荘	Mahjong Parlor	term	plain English hint (owner rule 2026-11-26)
+雀士	player	term	plain English hint (owner rule 2026-11-26)
+萬子	Characters	term	plain English hint (owner rule 2026-11-26)
+筒子	Dots	term	plain English hint (owner rule 2026-11-26)
+索子	Bamboo	term	plain English hint (owner rule 2026-11-26)
+字牌	honor tiles	term	plain English hint (owner rule 2026-11-26)
+数牌	number tiles	term	plain English hint (owner rule 2026-11-26)
+風牌	wind tile	term	plain English hint (owner rule 2026-11-26)
+三元牌	dragon tile	term	plain English hint (owner rule 2026-11-26)
+白	White Dragon	term	plain English hint (owner rule 2026-11-26)
+發	Green Dragon	term	plain English hint (owner rule 2026-11-26)
+中	Red Dragon	term	plain English hint (owner rule 2026-11-26)
+東	East	term	plain English hint (owner rule 2026-11-26)
+南	South	term	plain English hint (owner rule 2026-11-26)
+西	West	term	plain English hint (owner rule 2026-11-26)
+北	North	term	plain English hint (owner rule 2026-11-26)
+場風	Round Wind	term	plain English hint (owner rule 2026-11-26)
+自風	Seat Wind	term	plain English hint (owner rule 2026-11-26)
+連風牌	double wind	term	plain English hint (owner rule 2026-11-26)
+オタ風	non-value wind	term	plain English hint (owner rule 2026-11-26)
+雀頭	pair	term	plain English hint (owner rule 2026-11-26)
+刻子	triplet	term	plain English hint (owner rule 2026-11-26)
+順子	sequence	term	plain English hint (owner rule 2026-11-26)
+槓子	Kan	term	plain English hint (owner rule 2026-11-26)
+対子	pair	term	plain English hint (owner rule 2026-11-26)
+待ち	wait	term	plain English hint (owner rule 2026-11-26)
+捨て牌	discard	term	plain English hint (owner rule 2026-11-26)
+連チャン	dealer repeat	term	plain English hint (owner rule 2026-11-26)
+喰いタン	Open Tanyao	term	plain English hint (owner rule 2026-11-26)
+後付け	yaku after calling	term	plain English hint (owner rule 2026-11-26)
+喰い替え	swap calling	term	plain English hint (owner rule 2026-11-26)
+飛び	bust	term	plain English hint (owner rule 2026-11-26)
+切り上げ満貫	rounded-up Mangan	term	plain English hint (owner rule 2026-11-26)
+責任払い	liability	term	plain English hint (owner rule 2026-11-26)
+包	liability	term	plain English hint (owner rule 2026-11-26)
+焼き鳥	no-win penalty	term	plain English hint (owner rule 2026-11-26)
+割れ目	split penalty	term	plain English hint (owner rule 2026-11-26)
+形式テンパイ	formal Tenpai	term	plain English hint (owner rule 2026-11-26)
+カラテン	empty Tenpai	term	plain English hint (owner rule 2026-11-26)
+ツモ損	Tsumo loss	term	plain English hint (owner rule 2026-11-26)
+放銃	deal-in	term	plain English hint (owner rule 2026-11-26)
+積み棒	Honba sticks	term	plain English hint (owner rule 2026-11-26)
+供託	Riichi deposit	term	plain English hint (owner rule 2026-11-26)
+オーラス	final hand	term	plain English hint (owner rule 2026-11-26)
+起家	first dealer	term	plain English hint (owner rule 2026-11-26)
+上家取り	head bump	term	plain English hint (owner rule 2026-11-26)
+ツモ順	turn order	term	plain English hint (owner rule 2026-11-26)
+食い下がり	open hand -1 Han	term	plain English hint (owner rule 2026-11-26)
+ウマ	placement bonus	term	plain English hint (owner rule 2026-11-26)
+オカ	top bonus	term	plain English hint (owner rule 2026-11-26)
+	Tonpuusen	ban	romaji the owner finds confusing: reject
+	Tonpuu	ban	romaji the owner finds confusing: reject
+	Hanchan	ban	romaji the owner finds confusing: reject
+	Sanma	ban	romaji the owner finds confusing: reject
+	Yonma	ban	romaji the owner finds confusing: reject
+	Manzu	ban	romaji the owner finds confusing: reject
+	Pinzu	ban	romaji the owner finds confusing: reject
+	Souzu	ban	romaji the owner finds confusing: reject
+	Jansou	ban	romaji the owner finds confusing: reject
+	Janshi	ban	romaji the owner finds confusing: reject
+	Ryanmen	ban	romaji the owner finds confusing: reject
+	Kanchan	ban	romaji the owner finds confusing: reject
+	Penchan	ban	romaji the owner finds confusing: reject
+	Shanpon	ban	romaji the owner finds confusing: reject
+	Haku	ban	romaji the owner finds confusing: reject
+	Hatsu	ban	romaji the owner finds confusing: reject
+	Chun	ban	romaji the owner finds confusing: reject
+	Agari	ban	romaji the owner finds confusing: reject
+	Ryuukyoku	ban	romaji the owner finds confusing: reject
+	Oya	ban	romaji the owner finds confusing: reject
+	Kuitan	ban	romaji the owner finds confusing: reject
+	Atozuke	ban	romaji the owner finds confusing: reject
+	Kuikae	ban	romaji the owner finds confusing: reject
+	Tobi	ban	romaji the owner finds confusing: reject
+	Otakaze	ban	romaji the owner finds confusing: reject
+	Nukidora	ban	romaji the owner finds confusing: reject
+	Renchan	ban	romaji the owner finds confusing: reject
+	Shanten	ban	romaji the owner finds confusing: reject
+	Kyuushu	ban	romaji the owner finds confusing: reject
+	Suufon	ban	romaji the owner finds confusing: reject
+	Suucha	ban	romaji the owner finds confusing: reject
+	Suukaikan	ban	romaji the owner finds confusing: reject
+	Sanchahou	ban	romaji the owner finds confusing: reject
+	Ankan	ban	romaji the owner finds confusing: reject
+	Minkan	ban	romaji the owner finds confusing: reject
+	Kakan	ban	romaji the owner finds confusing: reject
+	Daiminkan	ban	romaji the owner finds confusing: reject
+	Tsumo-zon	ban	romaji the owner finds confusing: reject
+	Karaten	ban	romaji the owner finds confusing: reject
+	Keishiki	ban	romaji the owner finds confusing: reject
+	Yakitori	ban	romaji the owner finds confusing: reject
+	Wareme	ban	romaji the owner finds confusing: reject
+	Pao	ban	romaji the owner finds confusing: reject
+	Atamahane	ban	romaji the owner finds confusing: reject
+	Kiriage	ban	romaji the owner finds confusing: reject
+	Aka	ban	romaji the owner finds confusing: reject
+	Oka	ban	romaji the owner finds confusing: reject
+	Uma	ban	romaji the owner finds confusing: reject
+	Toncha	ban	romaji the owner finds confusing: reject
+	Kamicha	ban	romaji the owner finds confusing: reject
+	Shimocha	ban	romaji the owner finds confusing: reject
+	Toimen	ban	romaji the owner finds confusing: reject
+	Kuisagari	ban	romaji the owner finds confusing: reject

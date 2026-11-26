@@ -1,0 +1,70 @@
+{
+ "source": "F:/HoloMahjong-lab/BepInEx/HoloMahjongEN-dump/ET_HomeButtonAtlas_001_01_ik.png",
+ "targets": [
+  "ET_HomeButtonAtlas_001_01_ik.png"
+ ],
+ "styles": {
+  "pillBtn": {
+   "layers": [
+    [
+     "#f4f4f4",
+     16,
+     0,
+     4
+    ],
+    [
+     "#5b46f0",
+     11,
+     0,
+     4
+    ],
+    [
+     "#22202c",
+     8,
+     0,
+     0
+    ]
+   ],
+   "fill": [
+    "#ffffff",
+    "#f1f0c6"
+   ],
+   "grad": "v",
+   "weight": 700
+  }
+ },
+ "edits": [
+  {
+   "text": "Bonds",
+   "style": "pillBtn",
+   "base": [
+    357,
+    218,
+    227,
+    76
+   ],
+   "mask": [
+    731,
+    230,
+    201,
+    50
+   ]
+  },
+  {
+   "text": "Gifts",
+   "style": "pillBtn",
+   "base": [
+    334,
+    377,
+    275,
+    78
+   ],
+   "mask": [
+    702,
+    393,
+    249,
+    51
+   ]
+  }
+ ]
+}

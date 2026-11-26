@@ -1,0 +1,73 @@
+{
+ "source": "F:/HoloMahjong-lab/BepInEx/HoloMahjongEN-dump/ET_HomeButtonAtlas_001_02_ik.png",
+ "targets": [
+  "ET_HomeButtonAtlas_001_02_ik.png"
+ ],
+ "styles": {
+  "btn": {
+   "layers": [
+    [
+     "#f4f4f4",
+     16,
+     0,
+     4
+    ],
+    [
+     "#5b46f0",
+     11,
+     0,
+     4
+    ],
+    [
+     "#2b2a3a",
+     8,
+     0,
+     0
+    ]
+   ],
+   "fill": [
+    "#ffffff"
+   ],
+   "weight": 700,
+   "line": 0.8
+  }
+ },
+ "edits": [
+  {
+   "text": "RANKED\nMATCH",
+   "style": "btn",
+   "base": [
+    432,
+    382,
+    321,
+    130
+   ],
+   "mask": [
+    757,
+    418,
+    267,
+    90
+   ],
+   "rotate": 4,
+   "italic": 0.1
+  },
+  {
+   "text": "MAHJONG\nMODE SELECT",
+   "style": "btn",
+   "base": [
+    444,
+    238,
+    308,
+    138
+   ],
+   "mask": [
+    755,
+    269,
+    269,
+    106
+   ],
+   "rotate": 4,
+   "italic": 0.1
+  }
+ ]
+}

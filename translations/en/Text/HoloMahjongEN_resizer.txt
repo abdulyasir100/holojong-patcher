@@ -1,0 +1,17 @@
+// English is wider than Japanese: let every text shrink to fit its box (best fit), never below 60% of the original size.
+// Roots come from EnableTextPathLogging. Add a root when a new screen overflows.
+ShopScreen(Clone)=AutoResize(true, 12, keep)
+DialogStackCanvas(Clone)=AutoResize(true, 12, keep)
+WaitingRoomScreen(Clone)=AutoResize(true, 12, keep)
+GachaScreen(Clone)=AutoResize(true, 12, keep)
+MissionScreen(Clone)=AutoResize(true, 12, keep)
+CollectionScreen(Clone)=AutoResize(true, 12, keep)
+HomeScreen(Clone)=AutoResize(true, 12, keep)
+SeasonPassScreen(Clone)=AutoResize(true, 12, keep)
+InventoryScreen(Clone)=AutoResize(true, 12, keep)
+DuplicatePointCell(Clone)=AutoResize(true, 12, keep)
+LimitBreakRewardCellView(Clone)=AutoResize(true, 12, keep)
+RateDataCell_S(Clone)=AutoResize(true, 12, keep)
+NLTips(Clone)=AutoResize(true, 12, keep)
+TitleScreen=AutoResize(true, 12, keep)
+CharacterCellView(Clone)=AutoResize(true, 12, keep)

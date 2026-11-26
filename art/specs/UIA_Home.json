@@ -1,0 +1,340 @@
+{
+ "source": "F:/HoloMahjong-lab/BepInEx/HoloMahjongEN-dump/sactx-0-1024x1024-DXT5_BC3-UIA_Home-5e34298f.png",
+ "targets": [
+  "sactx-0-1024x1024-DXT5_BC3-UIA_Home-5e34298f.png",
+  "sactx-0-1024x1024-DXT5_BC3-UIA_Home-c2c413a0.png"
+ ],
+ "styles": {
+  "cta": {
+   "fill": [
+    "#86f2f4",
+    "#fbf8d4"
+   ],
+   "grad": "diag",
+   "outline": [
+    "#2a2338",
+    9
+   ],
+   "rim": [
+    "#f6f6f6",
+    7
+   ],
+   "shadow": [
+    "#5b46f0",
+    0,
+    9
+   ],
+   "weight": 700
+  },
+  "cta2": {
+   "fill": [
+    "#e2f6b4",
+    "#9af0ee"
+   ],
+   "grad": "v",
+   "outline": [
+    "#2a2338",
+    9
+   ],
+   "rim": [
+    "#f6f6f6",
+    7
+   ],
+   "shadow": [
+    "#5b46f0",
+    0,
+    9
+   ],
+   "weight": 700
+  },
+  "pill": {
+   "fill": [
+    "#ffffff",
+    "#f1f0c6"
+   ],
+   "grad": "v",
+   "outline": [
+    "#1f1d2a",
+    9
+   ],
+   "rim": [
+    "#f6f6f6",
+    6
+   ],
+   "shadow": [
+    "#5b46f0",
+    0,
+    7
+   ],
+   "weight": 700
+  },
+  "label": {
+   "fill": [
+    "#5f48aa"
+   ],
+   "outline": [
+    "#f4f4f4",
+    9
+   ],
+   "weight": 700
+  },
+  "labelw": {
+   "fill": [
+    "#f8f8f8"
+   ],
+   "outline": [
+    "#4830a8",
+    10
+   ],
+   "weight": 700
+  },
+  "banner": {
+   "fill": [
+    "#ffffff"
+   ],
+   "outline": [
+    "#3a2fa6",
+    10
+   ],
+   "weight": 700
+  }
+ },
+ "edits": [
+  {
+   "erase": {
+    "clear": [
+     [
+      50,
+      924
+     ],
+     [
+      378,
+      848
+     ],
+     [
+      378,
+      872
+     ],
+     [
+      392,
+      872
+     ],
+     [
+      392,
+      852
+     ],
+     [
+      412,
+      952
+     ],
+     [
+      38,
+      1024
+     ]
+    ]
+   },
+   "text": "RANKED\nMATCH",
+   "style": "cta",
+   "box": [
+    66,
+    858,
+    330,
+    158
+   ],
+   "rotate": 12,
+   "italic": 0.18
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      368,
+      684
+     ],
+     [
+      490,
+      684
+     ],
+     [
+      652,
+      720
+     ],
+     [
+      670,
+      820
+     ],
+     [
+      388,
+      826
+     ]
+    ]
+   },
+   "text": "MAHJONG\nMODE SELECT",
+   "style": "cta2",
+   "box": [
+    382,
+    694,
+    282,
+    124
+   ],
+   "rotate": 7,
+   "italic": 0.15
+  },
+  {
+   "erase": {
+    "pill": [
+     50,
+     515,
+     270,
+     85
+    ],
+    "bounds": [
+     0,
+     410,
+     375,
+     195
+    ]
+   },
+   "text": "Bonds",
+   "style": "pill",
+   "box": [
+    70,
+    514,
+    235,
+    82
+   ]
+  },
+  {
+   "erase": {
+    "pill": [
+     40,
+     738,
+     300,
+     82
+    ],
+    "bounds": [
+     0,
+     612,
+     368,
+     210
+    ]
+   },
+   "text": "Gifts",
+   "style": "pill",
+   "box": [
+    60,
+    744,
+    255,
+    74
+   ]
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      481,
+      327
+     ],
+     [
+      597,
+      327
+     ],
+     [
+      597,
+      360
+     ],
+     [
+      481,
+      360
+     ]
+    ]
+   },
+   "text": "Missions",
+   "style": "label",
+   "box": [
+    483,
+    327,
+    112,
+    31
+   ]
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      627,
+      551
+     ],
+     [
+      745,
+      551
+     ],
+     [
+      745,
+      583
+     ],
+     [
+      627,
+      583
+     ]
+    ]
+   },
+   "text": "Pass",
+   "style": "label",
+   "box": [
+    629,
+    552,
+    114,
+    30
+   ]
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      786,
+      999
+     ],
+     [
+      836,
+      999
+     ],
+     [
+      836,
+      1024
+     ],
+     [
+      786,
+      1024
+     ]
+    ]
+   },
+   "text": "Social",
+   "style": "labelw",
+   "box": [
+    784,
+    1000,
+    54,
+    23
+   ]
+  },
+  {
+   "erase": {
+    "fill": [
+     636,
+     618,
+     200,
+     44
+    ]
+   },
+   "text": "Beginner Missions",
+   "style": "banner",
+   "box": [
+    636,
+    616,
+    204,
+    48
+   ]
+  }
+ ]
+}
