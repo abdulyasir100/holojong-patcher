@@ -1,0 +1,171 @@
+{
+ "source": "F:/HoloMahjong-lab/BepInEx/HoloMahjongEN-dump/sactx-0-2048x2048-DXT5_BC3-UIA_Common-a95cdb6f.png",
+ "targets": [
+  "sactx-0-2048x2048-DXT5_BC3-UIA_Common-a95cdb6f.png"
+ ],
+ "styles": {
+  "tint": {
+   "fill": [
+    "#ffffff"
+   ],
+   "weight": 650
+  }
+ },
+ "edits": [
+  {
+   "erase": {
+    "clear": [
+     [
+      1157,
+      2016
+     ],
+     [
+      1257,
+      2016
+     ],
+     [
+      1257,
+      2048
+     ],
+     [
+      1157,
+      2048
+     ]
+    ]
+   },
+   "text": "Home",
+   "style": "tint",
+   "box": [
+    1158,
+    2018,
+    98,
+    28
+   ],
+   "note": "Footer_Text01"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1011,
+      1691
+     ],
+     [
+      1107,
+      1691
+     ],
+     [
+      1107,
+      1723
+     ],
+     [
+      1011,
+      1723
+     ]
+    ]
+   },
+   "text": "Green Room",
+   "style": "tint",
+   "box": [
+    1012,
+    1693,
+    94,
+    28
+   ],
+   "note": "Footer_Text02"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1007,
+      1376
+     ],
+     [
+      1103,
+      1376
+     ],
+     [
+      1103,
+      1408
+     ],
+     [
+      1007,
+      1408
+     ]
+    ]
+   },
+   "text": "Items",
+   "style": "tint",
+   "box": [
+    1008,
+    1378,
+    94,
+    28
+   ],
+   "note": "Footer_Text03"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      717,
+      248
+     ],
+     [
+      845,
+      248
+     ],
+     [
+      845,
+      282
+     ],
+     [
+      717,
+      282
+     ]
+    ]
+   },
+   "text": "Shop",
+   "style": "tint",
+   "box": [
+    718,
+    250,
+    126,
+    30
+   ],
+   "note": "Footer_Text04"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      983,
+      1417
+     ],
+     [
+      1078,
+      1417
+     ],
+     [
+      1078,
+      1451
+     ],
+     [
+      983,
+      1451
+     ]
+    ]
+   },
+   "text": "Gacha",
+   "style": "tint",
+   "box": [
+    984,
+    1419,
+    93,
+    30
+   ],
+   "note": "Footer_Text05"
+  }
+ ]
+}

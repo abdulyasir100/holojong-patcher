@@ -1,0 +1,9 @@
+HoloMahjong English Patch - unofficial fan translation.
+Not made, approved or supported by COVER Corporation or Aiming Inc.
+
+Bundled third-party software:
+- BepInEx 6.0.0-be.793 (LGPL-2.1) https://github.com/BepInEx/BepInEx
+- XUnity.AutoTranslator 5.6.3.1 (MIT) https://github.com/bbepis/XUnity.AutoTranslator
+- HarmonyX, Il2CppInterop, Cpp2IL (MIT) - shipped inside BepInEx
+- Fredoka font (SIL Open Font License 1.1) - used in the patcher and the English menu art
+Full license texts: BepInEx/HoloMahjongEN/licenses/. BepInEx source: https://github.com/BepInEx/BepInEx (LGPL-2.1).

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>HoloMahjongEN-Patcher</AssemblyName>
+    <RootNamespace>HoloMahjongEN.Patcher</RootNamespace>
+    <Version>0.0.1</Version>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>HoloMahjong English Patch</Product>
+    <Description>Unofficial fan translation patcher for HoloMahjong (PC)</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <EmbeddedResource Include="payload.zip" LogicalName="payload.zip" />
+    <Resource Include="Assets\Fredoka-Bold.ttf" />
+    <Resource Include="Assets\Fredoka-SemiBold.ttf" />
+    <Resource Include="Assets\app.png" />
+  </ItemGroup>
+</Project>
