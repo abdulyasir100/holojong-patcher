@@ -5,7 +5,7 @@ It turns the menus, rules, character profiles, home-screen chatter, voice-line t
 
 > Not made, approved or supported by COVER Corporation or Aiming Inc. All game content belongs to them.
 
-## Get the game first (and support it!)
+## Get the game first
 
 This patch only translates the game, it does not include it. Please get hololive Mahjong from the official source:
 
