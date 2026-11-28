@@ -32,7 +32,11 @@ public class HoloMahjongENPlugin : BasePlugin
         TextHooks.LoadPack(Path.Combine(Paths.BepInExRootPath, "Translation", "en", "Text"));
         TextHooks.Skip = new Regex(Config.Bind("Text", "SkipObjects", "PlayerName|UserName|NickName|Nickname|CommentText|FriendName|OpponentName|TournamentName|RoomName|ClubName",
             "Regex on GameObject names whose text is player-made (nicknames, comments): left untranslated").Value);
-        Harmony.CreateAndPatchAll(typeof(HoloMahjongENPlugin));
+        if (TextureSwap.Dump) Harmony.CreateAndPatchAll(typeof(HoloMahjongENPlugin)); // [probe] logging of CDN url + catalog hashes: dev only
+        // The first start shows BepInEx's console so players see progress while interop is generated (1-3 min, no game window yet).
+        // We only get here after that finished, so hide the console from the next start on.
+        var console = BepInEx.Configuration.ConfigFile.CoreConfig.Bind("Logging.Console", "Enabled", true);
+        if (!TextureSwap.Dump && console.Value) console.Value = false;
         Harmony.CreateAndPatchAll(typeof(TextHooks));
         MasterDump.Dump = TextureSwap.Dump; MasterDump.DumpDir = TextureSwap.DumpDir;
         if (MasterDump.Dump) Harmony.CreateAndPatchAll(typeof(MasterDump));

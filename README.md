@@ -28,11 +28,19 @@ You alone are responsible for your account. If that worries you, don't install t
    Windows may show "Windows protected your PC" because the file isn't signed: click **More info → Run anyway**.
 2. The patcher finds the game by itself. If it doesn't, click **Browse…** and pick `HoloMahjong.exe`.
 3. Read the warning, tick **I understand and accept the risk**, and press **PATCH IT!**
+<<<<<<< HEAD
 4. Start the game as usual. **The first start takes 1–2 minutes** while the patch sets itself up (it needs internet). After that it starts normally.
 
 **Update:** run a newer patcher and press **UPDATE PATCH**.
 **Remove:** open the patcher and press **Remove patch**. The game goes back to the original Japanese.
 If the game is installed in a protected folder (e.g. Program Files), the patcher asks to restart itself as administrator.
+=======
+4. Start the game as usual. **On the first start a black text window appears for 1–3 minutes** while the patch sets itself up (it needs internet). Leave it open: the game window appears when it's done. After that the game starts normally, without that window.
+
+**Update:** run a newer patcher and press **UPDATE PATCH**.
+**Remove:** open the patcher and press **Remove patch**. The game goes back to the original Japanese.
+The patcher never uses administrator rights. If the game sits in a protected folder (e.g. under Program Files), move or reinstall it to a normal folder such as `C:\Games\HoloMahjong` first.
+>>>>>>> 15a89bf6ab0dabe218d751a7240fdf0dd6d252a9
 
 ## What is translated
 
@@ -48,6 +56,7 @@ If the game is installed in a protected folder (e.g. Program Files), the patcher
 - Yaku, points and calls stay in romaji, like the English riichi community uses them: Riichi, Ron, Tsumo, Pon, Chii, Kan, Tenpai, Ippatsu, Pinfu, Han, Fu, Dora, Mangan, Yakuman …
 - Everything else is plain English: East-Only Game, East-South Game, 3-Player, Red Dragon, North Dora, Characters / Dots / Bamboo …
 - Talent names follow their official English names from hololive's website (e.g. Robocosan, Oozora Subaru, Akai Haato).
+<<<<<<< HEAD
 
 ## FAQ
 
@@ -80,6 +89,9 @@ patcher/bin/Release/net48/HoloMahjongEN-Patcher.exe --selftest   # install + uni
 The plugin project references the BepInEx interop assemblies generated in a local test copy of the game (set by `Lab` in `probe/LangProbe.csproj`).
 Extracted game data (`source/`, `dump/`) and other players' names (`translations/review/`) never go into git.
 
+=======
+  
+>>>>>>> 15a89bf6ab0dabe218d751a7240fdf0dd6d252a9
 ## Credits
 
 - hololive Mahjong © COVER Corporation / Aiming Inc. — https://www.holo-jong.com/

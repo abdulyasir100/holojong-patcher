@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Principal;
 
 namespace HoloMahjongEN.Patcher
 {
@@ -47,8 +48,19 @@ namespace HoloMahjongEN.Patcher
                         .FirstOrDefault(IsGameFolder);
         }
 
+        public static bool IsElevated() => new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
+
+        // The patcher never works with admin rights: an elevated process touching a folder that ordinary users can write to
+        // could be steered through planted links (check-then-act race). Protected folders are simply not supported.
+        static void GuardElevated(string dir)
+        {
+            if (IsElevated())
+                throw new UnauthorizedAccessException("Please close the patcher and start it normally, not \"as administrator\".");
+        }
+
         public static void Install(string dir, Stream payload, Action<double> progress)
         {
+            GuardElevated(dir);
             var root = Path.GetFullPath(dir).TrimEnd('\\') + "\\";
             var written = new List<string>();
             using (var zip = new ZipArchive(payload, ZipArchiveMode.Read))
@@ -72,6 +84,7 @@ namespace HoloMahjongEN.Patcher
 
         public static void Uninstall(string dir)
         {
+            GuardElevated(dir);
             var root = Path.GetFullPath(dir).TrimEnd('\\') + "\\";
             var m = Path.Combine(root, Manifest);
             // only plain relative entries: nothing rooted, nothing with ".." (the manifest lives in a user-writable folder)

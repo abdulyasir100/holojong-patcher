@@ -3,7 +3,7 @@
   <assemblyIdentity version="0.0.1.0" name="HoloMahjongEN.Patcher"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security><requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-      <!-- runs as the user; if the game folder is protected, the patcher offers to restart itself as admin -->
+      <!-- always runs as the user; it never elevates (protected folders are not supported) -->
       <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
     </requestedPrivileges></security>
   </trustInfo>
