@@ -59,11 +59,65 @@ static class TextHooks
                 var m = Regex.Match(line, @"^((?:\\.|[^\\=])*)=(.*)$");
                 if (!m.Success) continue;
                 var key = Unesc(m.Groups[1].Value); Pack[Norm(key)] = Unesc(m.Groups[2].Value);
+                var bare = Norm(AnyTag.Replace(key, ""));   // the same line as the screen gets it: the story engine's own tags (<interval=0.3>) already taken out
+                if (bare.Length > 0 && bare != Norm(key)) Bare.TryAdd(bare, AnyTag.Replace(Unesc(m.Groups[2].Value), ""));
                 if (Slot.IsMatch(key)) AddTemplate(key, Unesc(m.Groups[2].Value));
             }
         }
         Templates.Sort((a, b) => b.Fixed.CompareTo(a.Fixed));   // the most specific wording first
         HoloMahjongENPlugin.L.LogInfo($"[text] {Pack.Count} lines, {Templates.Count} of them with slots ({{0}}) matched as patterns");
+    }
+
+    // Story dialogue is typed out letter by letter: the screen gets "shown<color=#00000000>not shown yet</color>", a different
+    // text every few frames, none of which is a line of the pack, so stories stayed Japanese after their first lines (2026-11-29).
+    // The two halves are put back together, the whole line is looked up, and the English is handed over revealed as far along
+    // as the Japanese was.
+    static readonly Regex Typing = new(@"^(.*?)<color=#00000000>(.*)</color>$", RegexOptions.Singleline);
+    static readonly Regex AnyTag = new(@"<[^>]+>");
+    static readonly Dictionary<string, string> Bare = new();   // a line without its tags and whitespace -> its English without tags
+    static bool Whole(string value, out string english) =>
+        Pack.TryGetValue(Norm(value), out english) || Bare.TryGetValue(Norm(AnyTag.Replace(value, "")), out english);
+    static bool Typed(string value, out string english)
+    {
+        english = null;
+        var m = Typing.Match(value); if (!m.Success) return false;
+        string shown = AnyTag.Replace(m.Groups[1].Value, ""), rest = AnyTag.Replace(m.Groups[2].Value, "");
+        if (!Whole(shown + rest, out var whole)) return false;
+        whole = AnyTag.Replace(whole, "");
+        var total = shown.Length + rest.Length; var cut = total == 0 ? 0 : (int)((long)whole.Length * shown.Length / total);
+        if (cut > 0 && cut < whole.Length && char.IsLowSurrogate(whole[cut])) cut--;   // never between the halves of one character
+        english = whole.Substring(0, cut) + "<color=#00000000>" + whole.Substring(cut) + "</color>";
+        return true;
+    }
+
+    // A story page is often several script lines joined by the story engine (a line marked "Next" goes on in the same window), so
+    // the page as a whole is no line of the pack: Kanade's story showed two lines in English and the rest in Japanese
+    // (2026-11-29). The page is cut into the fewest pack lines that make it up exactly, and their English is joined.
+    // The story engine's own tags never reach the screen in Japanese, so they are taken out of the English as well.
+    static readonly Regex EngineTag = new(@"<(?!/?(color|b|i|size|sprite|br)\b)[^>]+>");
+    static readonly HashSet<string> NoPieces = new();
+    static bool Known(string bare, out string english)
+    {
+        if (Pack.TryGetValue(bare, out english) || Bare.TryGetValue(bare, out english)) { english = EngineTag.Replace(english, ""); return true; }
+        return false;
+    }
+    static bool Pieces(string value, out string english)
+    {
+        english = null;
+        var s = Norm(AnyTag.Replace(value, "")); var n = s.Length;
+        if (n < 4 || n > 400 || NoPieces.Contains(s)) return false;
+        var best = new string[n + 1]; var count = new int[n + 1]; best[0] = "";
+        for (var i = 0; i < n; i++)
+        {
+            if (best[i] == null || count[i] >= 6) continue;
+            for (var j = n; j > i + 1; j--)
+            {
+                if (!Known(s.Substring(i, j - i), out var part) || (best[j] != null && count[i] + 1 >= count[j])) continue;
+                best[j] = (best[i].Length > 0 ? best[i] + " " : "") + part.Replace("\n", " "); count[j] = count[i] + 1;
+            }
+        }
+        if (best[n] == null || count[n] < 2) { NoPieces.Add(s); return false; }
+        english = best[n]; return true;
     }
 
     // A line with slots ("★{0}で解放") reaches the screen already filled in ("★1で解放"), so the exact lookup misses it: the locked
@@ -114,8 +168,13 @@ static class TextHooks
         if (Pack.TryGetValue(Norm(value), out var mine))
         {
             value = value.Contains("\n") ? mine : mine.Replace("\n", " "); // the game re-wraps: keep our breaks only if it kept its own
+            value = EngineTag.Replace(value, "");
             return true;
         }
+        if (Typed(value, out var typed)) { value = typed; return true; }
+        if (Bare.TryGetValue(Norm(AnyTag.Replace(value, "")), out var plain)) { value = plain; return true; }
+        if (Typing.IsMatch(value)) return false;   // a half-typed line with no English: nothing to keep for the translators either
+        if (Pieces(value, out var joined)) { Pack[Norm(value)] = joined; value = joined; return true; }
         if (Templates.Count > 0 && value.Length <= 80 && Lookup(value, 0, out var made)) { Pack[Norm(value)] = made; value = made; return true; }   // kept: the next time is an exact hit
         if (AutoTranslator.Default != null && AutoTranslator.Default.TryTranslate(value, out var tr)) { value = tr; return true; }
         if (CaptureFile == null || !Captured.Add(value)) return false;
@@ -143,12 +202,49 @@ static class TextHooks
                 return;
             }
         }
-        if (t.resizeTextForBestFit) return;
+        if (t.resizeTextForBestFit)
+        {
+            // The game already shrinks this label to its box, but only by height: its lines may run past the edge, because the
+            // Japanese breaks them by hand (the home speech bubble, measured 2026-11-29: best fit 0-32, overflow both ways,
+            // and the English line ran out of the bubble to the left and right). It is let to wrap, so its own best fit
+            // then shrinks the wrapped text into the box.
+            if (t.horizontalOverflow == UnityEngine.HorizontalWrapMode.Overflow)
+            {
+                t.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap;
+                if (t.resizeTextMinSize < 1) t.resizeTextMinSize = (int)(t.resizeTextMaxSize * 0.5f);
+            }
+            return;
+        }
         var size = _fullSize.TryGetValue(t.GetInstanceID(), out var given) ? given : t.fontSize;
         t.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap;
         t.verticalOverflow = UnityEngine.VerticalWrapMode.Truncate;
         t.resizeTextMaxSize = size; t.resizeTextMinSize = (int)(size * 0.55f); t.resizeTextForBestFit = true;
     }
+    // A name label holds one line: an English name is about twice as wide as the Japanese one, and wrapped onto a second line
+    // that ran out of its box on the result screens (2026-11-29). A name never wraps: it is made smaller until it fits the
+    // width (down to 45%). Names are not translated here (the game hands them over), so this runs for them on its own.
+    // Measured on the result screen: the game's own name labels already shrink to their box (best fit 22-40) but may wrap, so
+    // "Shirakami Fubuki" took two lines at full size instead of one smaller line. The space in a name is made a non-breaking
+    // one: with nowhere to wrap, the label's own best fit shrinks the name onto one line. This does not depend on the label's
+    // size being known yet (a first try that measured the box did nothing where the label was still being laid out).
+    static void FitName(UnityEngine.UI.Text t, ref string value)
+    {
+        if (string.IsNullOrEmpty(value) || value.IndexOf('\n') >= 0 || !IsNameLabel(t)) return;
+        if (value.IndexOf(' ') >= 0) value = value.Replace(' ', NoBreak);
+        if (!t.resizeTextForBestFit) { var size = t.fontSize; t.resizeTextMaxSize = size; t.resizeTextMinSize = (int)(size * 0.45f); t.resizeTextForBestFit = true; }
+        else if (t.resizeTextMinSize > t.resizeTextMaxSize * 0.55f) t.resizeTextMinSize = (int)(t.resizeTextMaxSize * 0.45f);
+        t.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap;
+    }
+    const char NoBreak = (char)0xA0;
+    // of the player-made text only the names: a comment is a sentence and must go on wrapping
+    static bool IsNameLabel(UnityEngine.Component c) { var t = c.transform; return t.name.Contains("Name") || (t.parent != null && t.parent.name.Contains("Name")); }
+    static void FitName(TMPro.TMP_Text t)
+    {
+        if (!IsNameLabel(t) || (t.enableAutoSizing && !t.enableWordWrapping)) return;
+        var size = t.fontSize;
+        t.enableWordWrapping = false; t.fontSizeMax = size; t.fontSizeMin = size * 0.45f; t.enableAutoSizing = true;
+    }
+
     static void Fit(TMPro.TMP_Text t)
     {
         if (t.enableAutoSizing) return;
@@ -159,12 +255,39 @@ static class TextHooks
     [HarmonyPrefix, HarmonyPatch(typeof(LocalizeTextMeshProUGUI), nameof(LocalizeTextMeshProUGUI.text), MethodType.Setter)]
     static void TmpSet(LocalizeTextMeshProUGUI __instance, ref string value)
     {
-        if (IsPlayerText(__instance)) { if (SkipFile != null && !string.IsNullOrEmpty(value) && Skipped.Add(value)) File.AppendAllText(SkipFile, Esc(value) + "\n"); return; }
+        if (IsPlayerText(__instance)) { if (SkipFile != null && !string.IsNullOrEmpty(value) && Skipped.Add(value)) File.AppendAllText(SkipFile, Esc(value) + "\n"); FitName(__instance); return; }
         if (Translate(ref value)) Fit(__instance);
     }
 
+    // The story window is a plain TextMeshPro text (/AdvEngine/UI/.../MessageText), not one of the game's own label types, so it
+    // never came through the hooks here: only AutoTranslator saw it, and that needs the exact line. Before AutoTranslator's hook.
+    [HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(TMPro.TMP_Text), nameof(TMPro.TMP_Text.text), MethodType.Setter)]
+    static void BaseTmpSet(TMPro.TMP_Text __instance, ref string value)
+    {
+        var id = __instance.GetInstanceID(); Typed2.Remove(id);
+        if (!string.IsNullOrEmpty(value) && IsPlayerText(__instance)) { FitName(__instance); return; }
+        if (string.IsNullOrEmpty(value) || !Jp.IsMatch(value)) return;
+        var japanese = Norm(AnyTag.Replace(value, "")).Length;
+        if (!Translate(ref value)) return;
+        Typed2[id] = (japanese, AnyTag.Replace(value, "").Length);
+        Fit(__instance);
+    }
+
+    // The story engine types a page out by showing so many letters, counted on the Japanese line. English is longer, so the
+    // page stopped partway ("I just saw it in the announcements. Isn't tha", 2026-11-29). The count it asks for is scaled to
+    // the English, and "all of the Japanese" becomes "all of it". The Japanese is counted without spaces and line breaks, so
+    // the engine's own count is never below it.
+    static readonly Dictionary<int, (int Japanese, int English)> Typed2 = new();   // text box id -> letters of the line it was given, and of what it shows
+    [HarmonyPrefix, HarmonyPatch(typeof(Utage.TextMeshProNovelText), nameof(Utage.TextMeshProNovelText.MaxVisibleCharacters), MethodType.Setter)]
+    static void RevealScaled(Utage.TextMeshProNovelText __instance, ref int value)
+    {
+        var box = __instance.textMeshPro; if (box == null || value < 0) return;
+        if (!Typed2.TryGetValue(box.GetInstanceID(), out var line) || line.Japanese <= 0) return;
+        value = value >= line.Japanese ? 99999 : (int)System.Math.Ceiling(value * (double)line.English / line.Japanese);
+    }
+
     [HarmonyPrefix, HarmonyPatch(typeof(LocalizeText), nameof(LocalizeText.text), MethodType.Setter)]
-    static void TextSet(LocalizeText __instance, ref string value) { if (!IsPlayerText(__instance) && Translate(ref value)) Fit(__instance, value); }
+    static void TextSet(LocalizeText __instance, ref string value) { if (IsPlayerText(__instance)) FitName(__instance, ref value); else if (Translate(ref value)) Fit(__instance, value); }
 
     // Every UI.Text (plain or LocalizeText) ends up here; run before AutoTranslator's own hook on the same setter.
     // Player text: pause AutoTranslator for this assignment and remember the value so the translator never sends it.

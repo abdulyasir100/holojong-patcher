@@ -17,6 +17,7 @@
     <Reference Include="SuzumeApplication"><HintPath>$(Lab)interop\SuzumeApplication.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SuzumeDomain"><HintPath>$(Lab)interop\SuzumeDomain.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UniTask"><HintPath>$(Lab)interop\UniTask.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Utage"><HintPath>$(Lab)interop\Utage.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(Lab)interop\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Lab)interop\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SuzumePresentation"><HintPath>$(Lab)interop\SuzumePresentation.dll</HintPath><Private>false</Private></Reference>
