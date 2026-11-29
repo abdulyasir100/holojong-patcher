@@ -57,9 +57,55 @@ static class TextHooks
             {
                 if (line.Length == 0 || line.StartsWith("//")) continue;
                 var m = Regex.Match(line, @"^((?:\\.|[^\\=])*)=(.*)$");
-                if (m.Success) Pack[Norm(Unesc(m.Groups[1].Value))] = Unesc(m.Groups[2].Value);
+                if (!m.Success) continue;
+                var key = Unesc(m.Groups[1].Value); Pack[Norm(key)] = Unesc(m.Groups[2].Value);
+                if (Slot.IsMatch(key)) AddTemplate(key, Unesc(m.Groups[2].Value));
             }
         }
+        Templates.Sort((a, b) => b.Fixed.CompareTo(a.Fixed));   // the most specific wording first
+        HoloMahjongENPlugin.L.LogInfo($"[text] {Pack.Count} lines, {Templates.Count} of them with slots ({{0}}) matched as patterns");
+    }
+
+    // A line with slots ("★{0}で解放") reaches the screen already filled in ("★1で解放"), so the exact lookup misses it: the locked
+    // voice rows stayed Japanese (2026-11-29). Such lines are also kept as patterns: the filled text is matched, each slot's
+    // content is translated on its own when it is Japanese (a story title), and put into the English line.
+    static readonly Regex Slot = new(@"\{(\d+)\}");
+    static readonly List<(Regex Shape, int[] Slots, string English, int Fixed)> Templates = new();
+    static void AddTemplate(string key, string english)
+    {
+        var slots = new List<int>(); var shape = new System.Text.StringBuilder("^\\s*"); var at = 0; var literal = 0;
+        foreach (Match s in Slot.Matches(key))
+        {
+            var text = key.Substring(at, s.Index - at); literal += Norm(text).Length;
+            shape.Append(Regex.Replace(Regex.Escape(Ws.Replace(text, " ")), @"(\\ )+", @"\s*")).Append("(.+?)");
+            slots.Add(int.Parse(s.Groups[1].Value)); at = s.Index + s.Length;
+        }
+        var tail = key.Substring(at); literal += Norm(tail).Length;
+        if (literal < 3) return;   // "{0}" alone, or a character or two around it, would match almost anything
+        shape.Append(Regex.Replace(Regex.Escape(Ws.Replace(tail, " ")), @"(\\ )+", @"\s*")).Append("\\s*$");
+        Templates.Add((new Regex(shape.ToString(), RegexOptions.Singleline), slots.ToArray(), english, literal));
+    }
+    static bool Lookup(string value, int depth, out string english)
+    {
+        if (Pack.TryGetValue(Norm(value), out english)) return true;
+        if (depth > 2) return false;
+        foreach (var t in Templates)
+        {
+            var m = t.Shape.Match(value); if (!m.Success) continue;
+            var made = t.English;
+            for (var i = 0; i < t.Slots.Length; i++)
+            {
+                var part = m.Groups[i + 1].Value;
+                if (Jp.IsMatch(part) && Lookup(part.Trim(), depth + 1, out var said)) part = said.Replace("\n", " ");
+                made = made.Replace("{" + t.Slots[i] + "}", part);
+            }
+            english = made; return true;
+        }
+        // two conditions joined by the game with "&" ("<story>を閲覧&親密度レベル3で解放"): each half on its own
+        var amp = value.IndexOf('&');
+        if (amp > 0 && amp < value.Length - 1 && Lookup(value.Substring(0, amp).Trim(), depth + 1, out var first) && Lookup(value.Substring(amp + 1).Trim(), depth + 1, out var second))
+        { english = first + "\n& " + second; return true; }
+        return false;
     }
 
     static bool Translate(ref string value)
@@ -70,6 +116,7 @@ static class TextHooks
             value = value.Contains("\n") ? mine : mine.Replace("\n", " "); // the game re-wraps: keep our breaks only if it kept its own
             return true;
         }
+        if (Templates.Count > 0 && value.Length <= 80 && Lookup(value, 0, out var made)) { Pack[Norm(value)] = made; value = made; return true; }   // kept: the next time is an exact hit
         if (AutoTranslator.Default != null && AutoTranslator.Default.TryTranslate(value, out var tr)) { value = tr; return true; }
         if (CaptureFile == null || !Captured.Add(value)) return false;
         var k = Esc(value);
@@ -78,10 +125,26 @@ static class TextHooks
     }
 
     // English runs wider than Japanese: let translated text wrap and shrink to its box (down to 55%).
-    static void Fit(UnityEngine.UI.Text t)
+    static readonly System.Collections.Generic.Dictionary<int, int> _fullSize = new();   // label id -> the font size the game gave it
+    static void Fit(UnityEngine.UI.Text t, string value)
     {
+        // A single word cannot wrap: Unity then breaks it mid-word and the second line is cut off (the mode-select button read
+        // "Repla" for "Replays", 2026-11-29). Such a label is sized to the width of its box instead, and may run over the edge
+        // rather than lose letters.
+        if (!string.IsNullOrEmpty(value) && value.IndexOf(' ') < 0 && value.IndexOf('\n') < 0)
+        {
+            var box = t.rectTransform.rect.width;
+            if (box > 0)
+            {
+                if (!_fullSize.TryGetValue(t.GetInstanceID(), out var full)) _fullSize[t.GetInstanceID()] = full = t.resizeTextForBestFit ? t.resizeTextMaxSize : t.fontSize;
+                t.resizeTextForBestFit = false; t.fontSize = full; t.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow;
+                var wide = t.cachedTextGeneratorForLayout.GetPreferredWidth(value, t.GetGenerationSettings(UnityEngine.Vector2.zero)) / t.pixelsPerUnit;
+                if (wide > box) t.fontSize = System.Math.Max((int)(full * 0.45f), (int)(full * box / wide));
+                return;
+            }
+        }
         if (t.resizeTextForBestFit) return;
-        var size = t.fontSize;
+        var size = _fullSize.TryGetValue(t.GetInstanceID(), out var given) ? given : t.fontSize;
         t.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap;
         t.verticalOverflow = UnityEngine.VerticalWrapMode.Truncate;
         t.resizeTextMaxSize = size; t.resizeTextMinSize = (int)(size * 0.55f); t.resizeTextForBestFit = true;
@@ -101,7 +164,7 @@ static class TextHooks
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(LocalizeText), nameof(LocalizeText.text), MethodType.Setter)]
-    static void TextSet(LocalizeText __instance, ref string value) { if (!IsPlayerText(__instance) && Translate(ref value)) Fit(__instance); }
+    static void TextSet(LocalizeText __instance, ref string value) { if (!IsPlayerText(__instance) && Translate(ref value)) Fit(__instance, value); }
 
     // Every UI.Text (plain or LocalizeText) ends up here; run before AutoTranslator's own hook on the same setter.
     // Player text: pause AutoTranslator for this assignment and remember the value so the translator never sends it.

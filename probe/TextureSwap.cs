@@ -83,6 +83,7 @@ public class TextureSwap : MonoBehaviour
                 var r = s.rect;
                 ns = Sprite.Create(tex, s.textureRect, new Vector2(s.pivot.x / r.width, s.pivot.y / r.height), s.pixelsPerUnit, 0, SpriteMeshType.FullRect, s.border);
                 ns.name = s.name;
+                ns.hideFlags = HideFlags.DontUnloadUnusedAsset;   // see Replace: ours must outlive the screen that shows it
                 _spriteSwap[s.GetInstanceID()] = ns;
             }
             img.sprite = ns;
@@ -122,6 +123,10 @@ public class TextureSwap : MonoBehaviour
             src = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             ImageConversion.LoadImage(src, File.ReadAllBytes(png), true);
             src.name = "HoloMahjongEN:" + dst.name;
+            // Nothing in the game points at our texture once its screen closes (a match unloads the home screen), so the game's
+            // "unload unused assets" pass destroyed it while the atlas it stands in for stayed loaded: back on that screen the
+            // buttons drew from a dead texture (white blocks, 2026-11-28). This flag keeps it.
+            src.hideFlags = HideFlags.DontUnloadUnusedAsset;
             _overrides[dst.GetInstanceID()] = src;
             HoloMahjongENPlugin.L.LogInfo($"[tex] {dst.name} is {dst.format}: sprite-swap mode");
             return;
