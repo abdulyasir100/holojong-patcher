@@ -1,7 +1,8 @@
 {
  "source": "F:/HoloMahjong-lab/BepInEx/HoloMahjongEN-dump/sactx-0-2048x2048-DXT5_BC3-UIA_Common-a95cdb6f.png",
  "targets": [
-  "sactx-0-2048x2048-DXT5_BC3-UIA_Common-a95cdb6f.png"
+  "sactx-0-2048x2048-DXT5_BC3-UIA_Common-a95cdb6f.png",
+  "sactx-0-2048x2048-DXT5_BC3-UIA_Common-f8de9969.png"
  ],
  "styles": {
   "tint": {
@@ -166,6 +167,161 @@
     30
    ],
    "note": "Footer_Text05"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1390,
+      1789
+     ],
+     [
+      1431,
+      1789
+     ],
+     [
+      1431,
+      1827
+     ],
+     [
+      1390,
+      1827
+     ]
+    ]
+   },
+   "text": "S",
+   "style": "tint",
+   "box": [
+    1392,
+    1790,
+    37,
+    36
+   ],
+   "note": "Icon_Sorting (match assist toggle: was a kanji)"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      998,
+      608
+     ],
+     [
+      1037,
+      608
+     ],
+     [
+      1037,
+      647
+     ],
+     [
+      998,
+      647
+     ]
+    ]
+   },
+   "text": "R",
+   "style": "tint",
+   "box": [
+    1000,
+    609,
+    35,
+    37
+   ],
+   "note": "Icon_Win (match assist toggle: was a kanji)"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1061,
+      1195
+     ],
+     [
+      1101,
+      1195
+     ],
+     [
+      1101,
+      1235
+     ],
+     [
+      1061,
+      1235
+     ]
+    ]
+   },
+   "text": "C",
+   "style": "tint",
+   "box": [
+    1063,
+    1196,
+    36,
+    38
+   ],
+   "note": "Icon_Call (match assist toggle: was a kanji)"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1533,
+      1842
+     ],
+     [
+      1573,
+      1842
+     ],
+     [
+      1573,
+      1880
+     ],
+     [
+      1533,
+      1880
+     ]
+    ]
+   },
+   "text": "D",
+   "style": "tint",
+   "box": [
+    1535,
+    1843,
+    36,
+    36
+   ],
+   "note": "Icon_Discarding (match assist toggle: was a kanji)"
+  },
+  {
+   "erase": {
+    "clear": [
+     [
+      1625,
+      1952
+     ],
+     [
+      1665,
+      1952
+     ],
+     [
+      1665,
+      1991
+     ],
+     [
+      1625,
+      1991
+     ]
+    ]
+   },
+   "text": "N",
+   "style": "tint",
+   "box": [
+    1627,
+    1953,
+    36,
+    37
+   ],
+   "note": "Icon_NorthDrawing (match assist toggle: was a kanji)"
   }
  ]
 }
